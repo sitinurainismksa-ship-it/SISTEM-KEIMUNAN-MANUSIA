@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertahanan Badan • Biologi Tingkatan 4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        /* Kesan cahaya lembut latar belakang */
+        .bg-glow {
+            background: radial-gradient(circle at 20% 10%, rgba(249, 115, 22, 0.12), transparent 35%),
+                        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.12), transparent 35%),
+                        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.08), transparent 40%);
+        }
+        .timeline-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .timeline-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-glow selection:bg-purple-500 selection:text-white">
+
+    <!-- Navigasi Atas -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0b1120]/80 border-b border-slate-800/80">
+            <a href="#topik" class="hidden sm:inline-block px-3.5 py-1.5 rounded-full border border-slate-700 text-xs font-semibold text-slate-200 hover:bg-slate-800 transition">
+                Bab 11
+            </a>
+
+            <!-- Butang Menu Mudah Alih -->
+            <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="sm:hidden p-2 rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-800 transition">
+                <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Dropdown Mudah Alih -->
+        <div id="mobile-menu" class="hidden sm:hidden border-t border-slate-800 bg-[#0b1120]/95 backdrop-blur-md px-4 py-3 space-y-1">
+            <a href="#topik" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 transition">Topik 11.1 (Nota)</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 transition">Menu & Harga</a>
+            <a href="#tempah" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 transition">Cara Tempah</a>
+            <a href="#penghantaran" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800 transition">Kawasan Penghantaran</a>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+        <!-- Bahagian Hero -->
+        <section class="text-center sm:text-left mb-16 sm:mb-20">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[11px] font-semibold text-slate-300 mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Modul Pembelajaran Biologi Tingkatan 4 (KSSM)
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-black leading-[1.1] tracking-tight text-white">
+                Sistem <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-purple-400 to-emerald-400">Pertahanan</span> Badan
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-400 mt-5 max-w-2xl leading-relaxed sm:mx-0 mx-auto">
+                Panduan berstruktur untuk membantu anda menguasai <strong>11.1.1</strong> (definisi keimunan, antigen, antibodi) dan <strong>11.1.2</strong> (tiga barisan pertahanan manusia) dengan jelas, padat, dan mudah diingat.
+            </p>
+
+            <!-- Butang Utama: "laman web" -->
+            <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center sm:justify-start">
+                <button type="button" onclick="startLearning()" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-purple-600 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-purple-900/40 hover:opacity-95 active:scale-[0.99] transition">
+                    laman web
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+                <a href="#menu" class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition">
+                    Lihat Menu & Harga
+                </a>
+            </div>
+        </section>
+
+        <!-- Bahagian Garis Masa Menegak: 11.1.1 & 11.1.2 -->
+        <section id="topik" class="mb-20 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-indigo-400">Kandungan Utama</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Aliran Pertahanan Manusia</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="setAllDetails(true)" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">
+                        Buka Semua
+                    </button>
+                    <button type="button" onclick="setAllDetails(false)" class="px-3 py-1.5 rounded-xl bg-slate-800/60 border border-slate-700 text-xs font-semibold text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition">
+                        Tutup Semua
+                    </button>
+                </div>
+            </div>
+                <div class="divide-y divide-slate-700/80">
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-white text-sm sm:text-base">Nota Digital Ringkas (PDF)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Infografik penuh 11.1.1 & 11.1.2 berwarna.</p>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-3">
+                            <span class="font-extrabold text-orange-400 text-lg shrink-0">RM10</span>
+                            <button type="button" onclick="openOrderModal('Nota Digital Ringkas (PDF)', 10)" class="px-4 py-2 rounded-xl bg-orange-500/15 border border-orange-500/40 text-orange-300 text-xs font-bold hover:bg-orange-500 hover:text-white transition">
+                                Pilih Pakej
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-white text-sm sm:text-base">Modul Soalan SPM & Skema</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Soalan objektif, struktur & esei berformat peperiksaan.</p>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-3">
+                            <span class="font-extrabold text-purple-400 text-lg shrink-0">RM18</span>
+                            <button type="button" onclick="openOrderModal('Modul Soalan SPM & Skema', 18)" class="px-4 py-2 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 text-xs font-bold hover:bg-purple-500 hover:text-white transition">
+                                Pilih Pakej
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                                Pakej Lengkap Pertahanan Badan
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase">Jimat</span>
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Nota digital + Modul soalan SPM + Video penerangan.</p>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-3">
+                            <span class="font-extrabold text-emerald-400 text-xl shrink-0">RM25</span>
+                            <button type="button" onclick="openOrderModal('Pakej Lengkap Pertahanan Badan', 25)" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:bg-emerald-400 transition">
+                                Pilih Pakej
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                    </li>
+                    <li class="flex items-start gap-3.5">
+                        <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 font-bold flex items-center justify-center text-xs shrink-0">02</span>
+                        <div>
+                            <p class="font-bold text-white">Buat Pembayaran</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Lengkapkan bayaran atas talian dengan selamat (FPX / QR).</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3.5">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs shrink-0">03</span>
+                        <div>
+                            <p class="font-bold text-white">Terima Modul</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Pautan PDF dihantar terus ke e-mel atau pos ke alamat rumah.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Kawasan Penghantaran -->
+            <section id="penghantaran" class="scroll-mt-24 bg-slate-800/40 border border-dashed border-slate-600 rounded-3xl p-6 flex flex-col justify-center">
+                <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Liputan Luas</p>
+                <h2 class="text-xl font-extrabold text-white mt-0.5 mb-3">Kawasan Penghantaran</h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                    Kami menghantar modul bercetak ke seluruh negara serta menyediakan akses digital serta-merta tanpa had masa.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-medium text-slate-200">Seluruh Semenanjung</span>
+                    <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-medium text-slate-200">Sabah & Sarawak</span>
+                    <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-medium text-slate-200">Lembah Klang (COD)</span>
+                    <span class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300">Akses Digital Pantas</span>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 px-4">
+        <p class="font-semibold text-slate-400">Pertahanan Badan • Biologi Tingkatan 4 (11.1.1 & 11.1.2)</p>
+        <p class="mt-1">Dibina mengikut gaya mod gelap saintifik — Reka Bentuk B.</p>
+        <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-semibold hover:bg-slate-700 transition">
+            ↑ Kembali ke Atas
+        </button>
+    </footer>
+
+    <!-- Modal Tempahan (Menggantikan alert) -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Borang Tempahan</p>
+                    <h3 class="text-lg font-extrabold text-white mt-0.5">Lengkapkan Pesanan Anda</h3>
+                </div>
+                <button type="button" onclick="closeOrderModal()" aria-label="Tutup modal" class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Borang Input -->
+            <form id="order-form" onsubmit="submitOrder(event)" class="space-y-4 text-xs sm:text-sm">
+                <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] text-slate-400">Pakej Dipilih</p>
+                        <p id="selected-package-name" class="font-bold text-white">-</p>
+                    </div>
+                    <p id="selected-package-price" class="font-black text-emerald-400 text-lg">RM0</p>
+                </div>
+
+                <div>
+                    <label for="customer-name" class="block text-xs font-semibold text-slate-300 mb-1">Nama Penuh</label>
+                    <input id="customer-name" type="text" required placeholder="Contoh: Nurul Aina" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                </div>
+
+                <div>
+                    <label for="customer-email" class="block text-xs font-semibold text-slate-300 mb-1">E-mel (Untuk penghantaran PDF)</label>
+                    <input id="customer-email" type="email" required placeholder="contoh@emel.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                </div>
+
+                <div>
+                    <label for="delivery-area" class="block text-xs font-semibold text-slate-300 mb-1">Kawasan Penghantaran</label>
+                    <select id="delivery-area" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-purple-500">
+                        <option value="Digital (E-mel Segera)">Akses Digital Sahaja (E-mel Segera)</option>
+                        <option value="Semenanjung Malaysia">Seluruh Semenanjung Malaysia</option>
+                        <option value="Sabah & Sarawak">Sabah & Sarawak</option>
+                        <option value="Lembah Klang (COD)">Lembah Klang (COD)</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="closeOrderModal()" class="w-1/3 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 font-semibold hover:bg-slate-700 transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="w-2/3 py-3 rounded-xl bg-gradient-to-r from-orange-500 via-purple-600 to-emerald-500 text-white font-bold hover:opacity-95 transition">
+                        Hantar Tempahan
+                    </button>
+                </div>
+            </form>
+
+            <!-- Mesej Pengesahan -->
+            <div id="order-success" class="hidden text-center py-4 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h4 class="text-lg font-extrabold text-white">Tempahan Diterima!</h4>
+                <p id="order-success-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                <button type="button" onclick="closeOrderModal()" class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400 transition">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skrip Interaktif -->
+    <script>
+        let currentPackage = '';
+        let currentPrice = 0;
+
+        // Navigasi menu mudah alih
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const isHidden = menu.classList.contains('hidden');
+
+            menu.classList.toggle('hidden', !isHidden);
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+        }
+
+        // Butang utama "laman web": tatal ke topik & buka semua kad
+        function startLearning() {
+            setAllDetails(true);
+            document.getElementById('topik').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Buka / tutup satu kad garis masa
+        function toggleDetail(id) {
+            const detailEl = document.getElementById(id);
+            const num = id.split('-')[1];
+            const iconEl = document.getElementById('icon-' + num);
+
+            if (detailEl.classList.contains('hidden')) {
+                detailEl.classList.remove('hidden');
+                iconEl.textContent = '−';
+            } else {
+                detailEl.classList.add('hidden');
+                iconEl.textContent = '+';
+            }
+        }
+
+        // Buka atau tutup semua kad garis masa
+        function setAllDetails(expand) {
+            for (let i = 1; i <= 4; i++) {
+                const detailEl = document.getElementById('detail-' + i);
+                const iconEl = document.getElementById('icon-' + i);
+                if (expand) {
+                    detailEl.classList.remove('hidden');
+                    iconEl.textContent = '−';
+                } else {
+                    detailEl.classList.add('hidden');
+                    iconEl.textContent = '+';
+                }
+            }
+        }
+
+        // Buka modal tempahan pakej
+        function openOrderModal(packageName, price) {
+            currentPackage = packageName;
+            currentPrice = price;
+            document.getElementById('selected-package-name').textContent = packageName;
+            document.getElementById('selected-package-price').textContent = 'RM' + price;
+            document.getElementById('order-form').classList.remove('hidden');
+            document.getElementById('order-success').classList.add('hidden');
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        // Tutup modal tempahan
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        // Hantar borang tempahan (simulasi pengesahan tanpa alert)
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const email = document.getElementById('customer-email').value.trim();
+            const area = document.getElementById('delivery-area').value;
+
+            document.getElementById('order-form').classList.add('hidden');
+            document.getElementById('order-success').classList.remove('hidden');
+            document.getElementById('order-success-text').textContent =
+                `Terima kasih, ${name}! Pesanan "${currentPackage}" (RM${currentPrice}) untuk kawasan ${area} telah direkodkan. Maklumat pembayaran akan dihantar ke ${email}.`;
+            document.getElementById('order-form').reset();
+        }
+    </script>
+
+</body>
+</html>
